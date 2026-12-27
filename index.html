@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Садиба Затишок</title>
-<meta name="claude:search" content="Сайт садиби «Затишок» у селі Дубина біля Сколе: оренда цілого котеджу до 8 гостей з басейном, сауною та купіллю. На сторінці є інтерактивний будинок з кімнатами, калькулятор вартості, фотогалерея, карта і телефони.">
+<meta name="claude:search" content="Сайт садиби «Затишок» у селі Дубина біля Сколе: оренда цілого котеджу до 8 гостей з басейном, сауною та купіллю. На сторінці є інтерактивний будинок з кімнатами, ціни за добу, фотогалерея, карта і телефони.">
 <meta name="description" content="Садиба «Затишок» у Карпатах, с. Дубина біля Сколе. Цілий котедж до 8 гостей: басейн з підігрівом, фінська сауна, купіль з джакузі, альтанка з мангалом.">
 <meta property="og:title" content="Садиба Затишок — цілий котедж у Карпатах">
 <meta property="og:description" content="До 8 гостей. Басейн, сауна, купіль з джакузі, закрита територія біля річки Опір.">
@@ -40,6 +40,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;paddi
 <style>
 .top{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s,color .3s}
 .top.on{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top.on::before,.top.open::before{content:"";position:absolute;inset:auto 0 100%;height:120px;background:#fff}
 .top .wrap{display:flex;align-items:center;gap:28px;height:72px}
 .logo{font:500 17px var(--disp);text-decoration:none;margin-right:auto;white-space:nowrap}
 .top nav{display:flex;gap:26px}
@@ -89,7 +90,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;paddi
   <img class="scene" src="images/hero-front.webp" alt="Краєвид з вікна садиби: гора, газон, басейн під куполом" width="1600" height="1588">
   <div class="wrap">
     <p>Цілий котедж з басейном, сауною та купіллю біля підніжжя Сколівських Бескидів</p>
-    <div class="acts"><a class="btn" href="#pricing">Порахувати вартість</a><a class="btn ghost" href="tel:+380973721417">Зателефонувати</a></div>
+    <div class="acts"><a class="btn" href="#pricing">Подивитися ціни</a><a class="btn ghost" href="tel:+380973721417">Зателефонувати</a></div>
   </div>
 </section>
 
@@ -195,40 +196,25 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;paddi
 <style>
 .price{background:var(--roof);color:#fff}
 .price .lead{color:#ecd3d3;margin-top:18px}
-.calc{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,80px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.tariffs{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,96px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.tariffs h3{padding-bottom:18px}.tariffs .btn{width:100%;margin-top:22px}
 .rates li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-top:1px solid #ffffff40;font-size:18px;color:#ecd3d3}
 .rates b{font:400 clamp(22px,2.8vw,36px)/1.1 var(--disp);letter-spacing:-.03em;white-space:nowrap;color:#fff;flex:none}.rates b small{font:400 16px "Onest",sans-serif;letter-spacing:0}
-.rates .cur,.rates .cur b{color:var(--pine)}
-.rates .sub{border-top:2px solid #fff;margin-top:28px}.rates .sub b,.rates .sub~li b{font-size:clamp(20px,2vw,26px)}
+#extra b{font-size:clamp(20px,2vw,26px)}
 .rates em{display:block;font-style:normal;font-size:15px;color:#ecd3d3}
-.bill{background:#fff;color:var(--ink);border-radius:6px;padding:clamp(22px,2.6vw,36px)}
-.step{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.step span small{display:block;color:var(--soft);font-size:14px}
-.step div{display:flex;align-items:center;gap:4px}
-.step button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);font-size:22px;line-height:1}
-.step button:hover:not(:disabled){background:var(--ink);color:#fff}.step button:disabled{opacity:.3;cursor:default}
-.step output{min-width:46px;text-align:center;font:500 20px var(--disp)}
-.sum{list-style:none;margin-top:18px;font-size:16px;color:var(--soft)}.sum li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
-.total{font:500 clamp(32px,3.6vw,46px)/1.1 var(--disp);letter-spacing:-.04em;margin:14px 0 20px;white-space:nowrap}
-.bill .btn{width:100%}.bill .btn+.btn{margin-top:10px}.bill .btn.ghost:hover{background:#16271e12}
-.note{font-size:14px;color:var(--soft);margin-top:14px}
-@media(max-width:860px){.calc{grid-template-columns:1fr}}
+@media(max-width:860px){.tariffs{grid-template-columns:1fr}}
 @media(max-width:600px){.rates b{text-align:right}.hero::after{top:36%;background:linear-gradient(#0e241b00,#0e241bcc 42%,#0e241b)}.rates b small{display:block;margin-top:4px}}
 </style>
 <section class="band price" id="pricing">
   <div class="wrap">
     <h2>Що довше гостюєте, то дешевша доба</h2>
     <p class="lead">Ціна за весь котедж, а не за людину. Мінімальне замовлення — 2 доби.</p>
-    <div class="calc">
+    <div class="tariffs">
       <ul class="rates" id="rates"></ul>
-      <div class="bill">
-        <h3>Порахуйте свій відпочинок</h3>
-        <div id="steps"></div>
-        <ul class="sum" id="sum"></ul>
-        <p class="total" id="total" aria-live="polite"></p>
+      <div>
+        <h3>Додатково, за бажанням</h3>
+        <ul class="rates" id="extra"></ul>
         <a class="btn" href="tel:+380973721417">Забронювати: 097 372-14-17</a>
-        <button class="btn ghost" id="copy" type="button">Скопіювати розрахунок</button>
-        <p class="note">Розрахунок орієнтовний. Вільні дати й остаточну суму підтвердимо телефоном.</p>
       </div>
     </div>
   </div>
@@ -326,11 +312,11 @@ dialog::backdrop{background:#0b1712}
 const $=i=>document.getElementById(i), I='images/', S='images/small/';
 
 /* ---------- ЦІНИ: змінювати тут ---------- */
-const RATES=[ // від скількох діб діє ціна
-  {from:2,name:'2 доби',price:8000},
-  {from:3,name:'3–4 доби',price:7500,note:'Найпопулярніший вибір'},
-  {from:5,name:'5–7 діб',price:7000},
-  {from:8,name:'Понад 7 діб',price:6500}];
+const RATES=[
+  {name:'2 доби',price:8000},
+  {name:'3–4 доби',price:7500,note:'Найпопулярніший вибір'},
+  {name:'5–7 діб',price:7000},
+  {name:'Понад 7 діб',price:6500}];
 const SAUNA=1000, TUB=1200;
 
 /* ---------- КІМНАТИ ---------- */
@@ -365,34 +351,10 @@ const pics=[...$('pic').children],lis=[...$('places').children];
 const showPlace=n=>{pics[n].src=pics[n].dataset.full;pics.forEach((x,i)=>x.classList.toggle('in',i===n));lis.forEach((x,i)=>{x.classList.toggle('sel',i===n);x.firstChild.setAttribute('aria-expanded',i===n)})};
 lis.forEach((x,n)=>x.firstChild.onclick=()=>showPlace(n));showPlace(0);
 
-/* ---------- КАЛЬКУЛЯТОР ---------- */
-const st={n:3,s:0,t:0};
 const money=v=>String(v).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0грн';
-const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
-const days=n=>n+' '+pl(n,'доба','доби','діб'),hrs=n=>n+' '+pl(n,'година','години','годин');
-$('rates').innerHTML=RATES.map(r=>`<li><span>${r.name}${r.note?`<em>${r.note}</em>`:''}</span><b>${money(r.price)} <small>за добу</small></b></li>`).join('')
- +`<li class="sub"><span>Фінська сауна<em>До 6 осіб, від 2 годин</em></span><b>${money(SAUNA)} <small>за годину</small></b></li><li><span>Купіль з джакузі<em>Разом з контрастною діжкою, від 2 годин</em></span><b>${money(TUB)} <small>за годину</small></b></li>`;
-$('steps').innerHTML=[['n','Доби','від 2 діб'],['s','Сауна, годин','від 2 годин'],['t','Купіль, годин','від 2 годин']].map(([k,a,b])=>`<div class="step"><span>${a}<small>${b}</small></span><div><button type="button" data-k="${k}" data-d="-1" aria-label="${a}: менше">−</button><output id="o${k}"></output><button type="button" data-k="${k}" data-d="1" aria-label="${a}: більше">+</button></div></div>`).join('');
-let text='';
-const calc=()=>{
-  const i=RATES.findLastIndex?RATES.findLastIndex(r=>st.n>=r.from):RATES.filter(r=>st.n>=r.from).length-1,r=RATES[i];
-  const rows=[[`Котедж, ${days(st.n)} × ${money(r.price)}`,st.n*r.price]];
-  if(st.s)rows.push([`Сауна, ${hrs(st.s)}`,st.s*SAUNA]);
-  if(st.t)rows.push([`Купіль, ${hrs(st.t)}`,st.t*TUB]);
-  const sum=rows.reduce((a,x)=>a+x[1],0);
-  for(const k in st)$('o'+k).textContent=st[k];
-  $('sum').innerHTML=rows.map(x=>`<li><span>${x[0]}</span><span>${money(x[1])}</span></li>`).join('');
-  $('total').textContent=money(sum);
-  [...$('rates').children].forEach((x,n)=>x.classList.toggle('cur',n===i));
-  document.querySelectorAll('.step button').forEach(b=>{const k=b.dataset.k;b.disabled=b.dataset.d<0?st[k]<=(k==='n'?2:0):st[k]>=(k==='n'?30:24)});
-  text=['Садиба Затишок, розрахунок:',...rows.map(x=>x[0]+' = '+money(x[1])),'Разом: '+money(sum)].join('\n');
-};
-document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,d=+b.dataset.d;let v=st[k]+d;
-  if(k!=='n'&&v===1)v=d>0?2:0; // сауна й купіль: або 0, або від 2 годин
-  st[k]=v;calc()});
-calc();
-$('copy').onclick=async e=>{const b=e.currentTarget;let ok=true;try{await navigator.clipboard.writeText(text)}catch{ok=false}
-  b.textContent=ok?'Скопійовано':'Не вдалося скопіювати';setTimeout(()=>b.textContent='Скопіювати розрахунок',2000)};
+const row=(name,note,price,per)=>`<li><span>${name}${note?`<em>${note}</em>`:''}</span><b>${money(price)} <small>за ${per}</small></b></li>`;
+$('rates').innerHTML=RATES.map(r=>row(r.name,r.note,r.price,'добу')).join('');
+$('extra').innerHTML=row('Фінська сауна','До 6 осіб, від 2 годин',SAUNA,'годину')+row('Купіль з джакузі','Разом з контрастною діжкою, від 2 годин',TUB,'годину');
 
 /* ---------- ГАЛЕРЕЯ: файл, розділ, підпис ---------- */
 const PH=[
