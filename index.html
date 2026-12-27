@@ -1,1509 +1,445 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CАДИБА ЗАТИШОК — Розкішний гірський курорт в Карпатах</title>
-    <style>
-        /* CSS Reset & Variable Setup */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        
-        :root {
-            --bg-dark: #121614;      
-            --forest-green: #1c2e24; 
-            --accent-wood: #c59b6d;  
-            --accent-gold: #dfb78c;  
-            --text-light: #f4f6f5;   
-            --text-muted: #a3b1a9;   
-            --white: #ffffff;
-            --card-bg: #1a221e;      
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Top Luxury Navbar Bar Overlay */
-        .header-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(18, 22, 20, 0.9);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(197, 155, 109, 0.15);
-            padding: 18px 40px;
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        }
-
-        .nav-logo {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 4px;
-            color: var(--white);
-            text-transform: uppercase;
-            z-index: 1001;
-        }
-
-        .nav-logo span {
-            color: var(--accent-wood);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        .nav-menu-items {
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-menu-items a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-right: 30px;
-            transition: color 0.3s ease;
-        }
-
-        .nav-menu-items a:hover, .nav-menu-items a.active {
-            color: var(--accent-gold);
-        }
-
-        .nav-right-group {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .nav-cta {
-            background: var(--accent-wood);
-            color: var(--bg-dark) !important;
-            padding: 8px 18px;
-            border-radius: 2px;
-            font-weight: 600 !important;
-            letter-spacing: 1px;
-            transition: background 0.3s ease !important;
-            text-decoration: none;
-            display: inline-block;
-            white-space: nowrap;
-        }
-
-        .nav-cta:hover {
-            background: var(--accent-gold) !important;
-        }
-
-        /* Mobile Menu Toggle Button (Hamburger) */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 24px;
-            height: 18px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            z-index: 1001;
-            padding: 0;
-        }
-
-        .menu-toggle span {
-            width: 100%;
-            height: 2px;
-            background-color: var(--white);
-            transition: all 0.3s ease;
-        }
-
-        /* Hamburger Animations when active */
-        .menu-toggle.active span:nth-child(1) {
-            transform: translateY(8px) rotate(45deg);
-        }
-        .menu-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .menu-toggle.active span:nth-child(3) {
-            transform: translateY(-8px) rotate(-45deg);
-        }
-
-        /* Hero Section */
-        .hero {
-            position: relative;
-            height: 100vh;
-            min-height: 650px;
-            background: linear-gradient(rgba(18, 22, 20, 0.4), rgba(18, 22, 20, 0.95)), 
-                        url('./images/750_1654_1_11zon.webp') no-repeat center center/cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-content {
-            text-align: center;
-            width: 90%;
-            max-width: 900px;
-            padding-top: 80px;
-        }
-
-        .hero-tagline {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 6px;
-            color: var(--accent-gold);
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            font-weight: 300;
-            letter-spacing: 2px;
-            line-height: 1.2;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-            color: var(--white);
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto 40px auto;
-            font-weight: 300;
-        }
-
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 16px 36px;
-            font-size: 13px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-decoration: none;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .btn-primary {
-            background: var(--accent-wood);
-            color: var(--bg-dark);
-            border: 1px solid var(--accent-wood);
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-gold);
-            border-color: var(--accent-gold);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
-            transform: translateY(-2px);
-        }
-
-        /* Generic Layout & Typography */
-        section {
-            padding: 100px 40px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-            position: relative;
-            width: 100%;
-        }
-
-        .section-header .tag {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            color: var(--accent-wood);
-            display: block;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-
-        .section-header h2 {
-            font-size: 32px;
-            font-weight: 400;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--white);
-            text-align: center;
-        }
-
-        .section-header::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 2px;
-            background: var(--accent-wood);
-            margin: 20px auto 0 auto;
-            opacity: 0.6;
-        }
-
-        /* About Section */
-        .about-grid {
-            display: flex;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .about-col {
-            flex: 1;
-            width: 100%;
-        }
-
-        .about-text-pad {
-            padding-right: 20px;
-        }
-
-        .about-col p {
-            font-size: 16px;
-            color: var(--text-muted);
-            margin-bottom: 25px;
-            font-weight: 300;
-            text-align: justify;
-        }
-
-        .about-col p strong {
-            color: var(--white);
-            font-weight: 400;
-        }
-
-        .about-img-frame {
-            position: relative;
-            width: 100%;
-            height: 450px;
-            background: linear-gradient(rgba(28, 46, 36, 0.2), rgba(28, 46, 36, 0.2)),
-                        url('./images/750_1655_2_11zon.webp') no-repeat center center;
-            background-size: cover;
-            border-radius: 4px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            border: 1px solid rgba(197, 155, 109, 0.2);
-        }
-
-        /* Advantages Grid */
-        .advantages-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            margin-top: 20px;
-        }
-
-        .adv-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            padding: 40px 30px;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .adv-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--accent-wood);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .adv-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(197, 155, 109, 0.2);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-        }
-
-        .adv-card:hover::before {
-            opacity: 1;
-        }
-
-        .adv-icon {
-            font-size: 24px;
-            color: var(--accent-wood);
-            margin-bottom: 20px;
-            display: inline-block;
-        }
-
-        .adv-card h3 {
-            font-size: 18px;
-            font-weight: 500;
-            color: var(--white);
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-        }
-
-        .adv-card p {
-            font-size: 14px;
-            color: var(--text-muted);
-            font-weight: 300;
-        }
-
-        /* Premium Masonry Gallery Layout */
-        .gallery-tabs {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .gallery-tab {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            padding: 8px 18px;
-            margin: 0 5px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border-bottom: 2px solid transparent;
-        }
-
-        .gallery-tab.active, .gallery-tab:hover {
-            color: var(--accent-gold);
-            border-bottom-color: var(--accent-wood);
-        }
-
-        .gallery-masonry {
-            columns: 3 350px;
-            column-gap: 20px;
-            width: 100%;
-        }
-
-        .gallery-item {
-            width: 100%;
-            margin-bottom: 20px;
-            break-inside: avoid;
-            position: relative;
-            overflow: hidden;
-            border-radius: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            cursor: pointer;
-            display: block;
-        }
-
-        .gallery-item.hidden {
-            display: none !important;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, rgba(18, 22, 20, 0.9) 10%, rgba(18, 22, 20, 0.2) 100%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            display: flex;
-            align-items: flex-end;
-            padding: 25px;
-            box-sizing: border-box;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-info h4 {
-            color: var(--white);
-            font-size: 16px;
-            font-weight: 500;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 4px;
-        }
-
-        .gallery-info p {
-            color: var(--accent-gold);
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Accommodation Section Layout */
-        .accom-grid {
-            display: flex;
-            gap: 40px;
-        }
-
-        .accom-col {
-            flex: 1;
-            width: 100%;
-        }
-
-        .accom-img {
-            background: linear-gradient(rgba(18,22,20,0.1), rgba(18,22,20,0.5)), 
-                        url('./images/750_1663_6_11zon.webp') no-repeat center center;
-            background-size: cover;
-            height: 100%;
-            min-height: 450px;
-            border-radius: 4px;
-            border: 1px solid rgba(197, 155, 109, 0.15);
-        }
-
-        .accom-details {
-            padding-left: 20px;
-        }
-
-        .accom-intro {
-            font-size: 18px;
-            color: var(--accent-gold);
-            margin-bottom: 30px;
-            font-weight: 300;
-            letter-spacing: 0.5px;
-        }
-
-        .floor-plan {
-            margin-bottom: 35px;
-        }
-
-        .floor-title {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--white);
-            margin-bottom: 15px;
-            font-weight: 600;
-            border-left: 3px solid var(--accent-wood);
-            padding-left: 12px;
-        }
-
-        .floor-list {
-            list-style: none;
-            margin-bottom: 20px;
-        }
-
-        .floor-list li {
-            position: relative;
-            padding-left: 24px;
-            margin-bottom: 10px;
-            color: var(--text-muted);
-            font-size: 15px;
-            font-weight: 300;
-        }
-
-        .floor-list li::before {
-            content: "—";
-            position: absolute;
-            left: 0;
-            color: var(--accent-wood);
-        }
-
-        .capacity-badge {
-            display: inline-block;
-            background: rgba(197, 155, 109, 0.1);
-            border: 1px solid rgba(197, 155, 109, 0.3);
-            color: var(--accent-gold);
-            padding: 12px 25px;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 500;
-            border-radius: 2px;
-        }
-
-        /* Pricing Section */
-        .pricing-table-container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 60px;
-        }
-
-        .price-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            border-radius: 4px;
-            text-align: center;
-            padding: 45px 30px;
-            transition: all 0.3s ease;
-        }
-
-        .price-card.featured {
-            background: linear-gradient(145deg, #1d2521, #161d19);
-        }
-
-        .price-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-        }
-
-        .price-duration {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        .price-card.featured .price-duration {
-            color: var(--accent-gold);
-        }
-
-        .price-amount {
-            font-size: 36px;
-            font-weight: 300;
-            color: var(--white);
-            margin-bottom: 10px;
-        }
-
-        .price-amount span {
-            font-size: 14px;
-            color: var(--text-muted);
-            letter-spacing: 0.5px;
-        }
-
-        .price-note {
-            font-size: 13px;
-            color: var(--text-muted);
-            font-style: italic;
-            font-weight: 300;
-        }
-
-        .price-note-highlight {
-            font-size: 13px;
-            color: var(--accent-gold) !important;
-            font-weight: 600 !important;
-            font-style: normal !important;
-        }
-
-        /* Extra Services Grid */
-        .extra-services {
-            background: rgba(28, 46, 36, 0.3);
-            border: 1px solid rgba(197, 155, 109, 0.15);
-            border-radius: 4px;
-            padding: 40px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .extra-title {
-            font-size: 18px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--white);
-            text-align: center;
-            margin-bottom: 30px;
-            font-weight: 500;
-        }
-
-        .extra-grid {
-            display: flex;
-            gap: 20px;
-        }
-
-        .extra-item {
-            flex: 1;
-            text-align: center;
-            padding: 0 20px;
-        }
-
-        .extra-item:first-child {
-            border-right: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .extra-item h4 {
-            font-size: 16px;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
-
-        .extra-item .price {
-            font-size: 24px;
-            color: var(--white);
-            font-weight: 600;
-        }
-
-        .extra-item .price span {
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 300;
-        }
-
-        /* Location Section Layout */
-        .location-grid {
-            display: flex;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .location-col {
-            flex: 1;
-        }
-
-        .location-info {
-            padding-right: 20px;
-        }
-
-        .location-info h3 {
-            font-size: 22px;
-            color: var(--white);
-            margin-bottom: 15px;
-            font-weight: 400;
-            letter-spacing: 0.5px;
-        }
-
-        .location-info p {
-            color: var(--text-muted);
-            font-size: 16px;
-            margin-bottom: 30px;
-            font-weight: 300;
-        }
-
-        .poi-list {
-            list-style: none;
-        }
-
-        .poi-list li {
-            position: relative;
-            padding-left: 30px;
-            margin-bottom: 15px;
-            font-size: 15px;
-            color: var(--text-light);
-            font-weight: 400;
-        }
-
-        .poi-list li span {
-            display: block;
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 300;
-            margin-top: 2px;
-        }
-
-        .poi-list li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--accent-wood);
-            font-weight: bold;
-        }
-
-        .map-box {
-            width: 100%;
-            height: 450px;
-            background: #1e2522;
-            border-radius: 4px;
-            overflow: hidden;
-            border: 1px solid rgba(197, 155, 109, 0.2);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-        }
-
-        .map-box iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            filter: grayscale(1) invert(0.92) contrast(1.1);
-            -webkit-filter: grayscale(1) invert(0.92) contrast(1.1);
-        }
-
-        /* Testimonials Layout */
-        .reviews-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
-
-        .review-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.02);
-            padding: 40px;
-            border-radius: 4px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-        }
-
-        .stars {
-            color: var(--accent-gold);
-            font-size: 16px;
-            margin-bottom: 20px;
-            letter-spacing: 2px;
-        }
-
-        .review-text {
-            color: var(--text-light);
-            font-size: 15px;
-            font-style: italic;
-            font-weight: 300;
-            margin-bottom: 25px;
-            line-height: 1.7;
-        }
-
-        .review-author {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--white);
-            font-weight: 600;
-        }
-
-        .review-author-meta {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 300;
-            margin-top: 2px;
-        }
-
-        /* Call To Action Banner */
-        .cta-banner {
-            background: linear-gradient(rgba(28, 46, 36, 0.85), rgba(18, 22, 20, 0.95)), 
-                        url('./images/750_1664_7_11zon.webp') no-repeat center center/cover;
-            padding: 100px 40px;
-            text-align: center;
-            border-top: 1px solid rgba(197, 155, 109, 0.2);
-            border-bottom: 1px solid rgba(197, 155, 109, 0.2);
-            margin: 60px 0;
-        }
-
-        .cta-banner h2 {
-            font-size: 36px;
-            font-weight: 300;
-            color: var(--white);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 30px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.3;
-        }
-
-        /* Contacts & Footer layout */
-        .contacts-section {
-            padding-bottom: 60px;
-        }
-
-        .contacts-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            margin-bottom: 60px;
-        }
-
-        .contact-method {
-            text-align: center;
-        }
-
-        .contact-method h4 {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent-wood);
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        .contact-method p, .contact-method a {
-            font-size: 18px;
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 300;
-            transition: color 0.3s ease;
-        }
-
-        .contact-method a:hover {
-            color: var(--accent-gold);
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .social-links a {
-            display: inline-block;
-            font-size: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--white);
-            font-weight: 500;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-bottom: 4px;
-        }
-
-        .social-links a:hover {
-            color: var(--accent-gold);
-            border-bottom-color: var(--accent-gold);
-        }
-
-        footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 40px;
-            text-align: center;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        footer p {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            font-weight: 300;
-        }
-
-        /* --- ADVANCED ADAPTIVE RESPONSIVENESS MEDIA QUERIES --- */
-        @media (max-width: 1024px) {
-            .pricing-table-container {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-            }
-            .header-nav {
-                padding: 15px 25px;
-            }
-            .nav-menu-items a {
-                font-size: 11px;
-                letter-spacing: 1px;
-                margin-right: 18px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header-nav {
-                padding: 15px 20px;
-            }
-            .nav-menu-items {
-                display: none;
-                flex-direction: column;
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100vw;
-                height: 100vh;
-                background: rgba(18, 22, 20, 0.98);
-                backdrop-filter: blur(20px);
-                -webkit-backdrop-filter: blur(20px);
-                justify-content: center;
-                align-items: center;
-                gap: 25px;
-                z-index: 1000;
-            }
-
-            .nav-menu-items.active {
-                display: flex !important;
-            }
-
-            .nav-menu-items a {
-                font-size: 18px !important;
-                letter-spacing: 3px;
-                margin-right: 0 !important;
-                color: var(--text-light);
-            }
-
-            .menu-toggle {
-                display: flex !important; 
-            }
-            
-            section {
-                padding: 60px 20px;
-            }
-            .hero h1 {
-                font-size: 32px;
-            }
-            .hero p {
-                font-size: 16px;
-            }
-            .btn-group {
-                flex-direction: column;
-                align-items: stretch;
-                width: 100%;
-                max-width: 300px;
-                margin: 0 auto;
-                gap: 12px;
-            }
-            .btn {
-                margin: 0;
-                width: 100%;
-            }
-            .about-grid, .accom-grid, .location-grid {
-                flex-direction: column;
-                gap: 30px;
-            }
-            .about-text-pad, .accom-details, .location-info {
-                padding-right: 0;
-                padding-left: 0;
-            }
-
-            .about-img-frame {
-                height: 300px !important;
-                background-size: cover !important;
-            }
-            .accom-img {
-                min-height: 300px !important;
-                height: 300px !important;
-                background-size: cover !important;
-            }
-
-            .advantages-grid {
-                grid-template-columns: 1fr !important;
-            }
-            .pricing-table-container {
-                grid-template-columns: 1fr !important;
-            }
-            .reviews-container {
-                grid-template-columns: 1fr !important;
-            }
-            .contacts-grid {
-                grid-template-columns: 1fr !important;
-                gap: 30px;
-            }
-            .extra-grid {
-                flex-direction: column;
-                gap: 20px;
-            }
-            .extra-item:first-child {
-                border-right: none;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-                padding-bottom: 20px;
-            }
-            .gallery-masonry {
-                columns: 1;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Садиба Затишок</title>
+<meta name="claude:search" content="Сайт садиби «Затишок» у селі Дубина біля Сколе: оренда цілого котеджу до 8 гостей з басейном, сауною та купіллю. На сторінці є інтерактивний будинок з кімнатами, калькулятор вартості, фотогалерея, карта і телефони.">
+<meta name="description" content="Садиба «Затишок» у Карпатах, с. Дубина біля Сколе. Цілий котедж до 8 гостей: басейн з підігрівом, фінська сауна, купіль з джакузі, альтанка з мангалом.">
+<meta property="og:title" content="Садиба Затишок — цілий котедж у Карпатах">
+<meta property="og:description" content="До 8 гостей. Басейн, сауна, купіль з джакузі, закрита територія біля річки Опір.">
+<meta property="og:image" content="https://russuqa.github.io/sadyba-zatyshok/images/750_1655_2_11zon.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317352a'/%3E%3Cpath d='M5 16 16 6l11 10z' fill='%23f0a24a'/%3E%3Cpath d='M9 17h14v9H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@400;500;800&display=swap">
+<style>
+/* Кольори взяті з самої садиби: ліс, соснове дерево, бордовий дах, небо */
+:root{color-scheme:light;--ink:#16271e;--soft:#4c5f54;--milk:#f3f6ee;--forest:#17352a;--pine:#f0a24a;--roof:#5b1d29;--sky:#cbe4f0;--line:#16271e26;--disp:"Unbounded",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Onest",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%;height:auto}
+h2{font:500 clamp(27px,4vw,50px)/1.14 var(--disp);letter-spacing:-.025em;text-wrap:balance}
+h3{font:500 20px/1.3 var(--disp);letter-spacing:-.015em}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+.wrap{max-width:1288px;margin:auto;padding-inline:24px}
+.band{padding-block:clamp(72px,10vw,136px)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--pine);color:var(--ink);font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#ffbb6b}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.btn.ghost:hover{background:#ffffff24}
+@media(max-width:600px){.wrap{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-    <header class="header-nav">
-        <div class="nav-container">
-            <div class="nav-logo">САДИБА ЗАТИШОК<span>.</span></div>
-            <nav class="nav-links">
-                <div class="nav-menu-items" id="navMenuItems">
-                    <a href="#about" class="active">Про нас</a>
-                    <a href="#advantages">Переваги</a>
-                    <a href="#gallery">Галерея</a>
-                    <a href="#accommodation">Проживання</a>
-                    <a href="#pricing">Ціни</a>
-                    <a href="#location">Локація</a>
-                </div>
-                
-                <div class="nav-right-group">
-                    <a href="tel:+380973721417" class="nav-cta">Бронювати</a>
-                    <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
-            </nav>
+<!-- ===== МЕНЮ ===== -->
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s,color .3s}
+.top.on{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{font:500 17px var(--disp);text-decoration:none;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a.now{border-color:var(--pine)}
+.top .btn{min-height:44px;padding:0 20px;font-size:16px;white-space:nowrap}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:2px;background:currentColor;transition:transform .25s,top .25s;top:17px}.burger i+i{top:26px}
+@media(max-width:940px){
+ .burger{display:block}.top .wrap{height:64px;gap:12px}
+ .top nav{position:fixed;inset:64px 0 0;background:#fff;color:var(--ink);flex-direction:column;gap:0;padding:16px 18px;display:none}
+ .top nav a{font:500 24px var(--disp);padding:16px 0;border-bottom:1px solid var(--line)}
+ .open nav{display:flex}.top.open{background:#fff;color:var(--ink)}
+ .open .burger i{top:21px;transform:rotate(45deg)}.open .burger i+i{transform:rotate(-45deg)}
+}
+@media(max-width:600px){.top .btn{display:none}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#home">Садиба Затишок</a>
+    <nav id="menu" aria-label="Головне меню">
+      <a href="#about">Про нас</a><a href="#accommodation">Будинок</a><a href="#territory">Територія</a><a href="#pricing">Ціни</a><a href="#gallery">Галерея</a><a href="#location">Локація</a>
+    </nav>
+    <a class="btn" href="tel:+380973721417">097 372-14-17</a>
+    <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- ===== ПЕРШИЙ ЕКРАН: слово «Затишок» сходить з-за гори ===== -->
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#1e6296;color:#fff;--w:max(100vw,132vh);--h:calc(var(--w)*.9925);--ridge:36%}
+.scene{position:absolute;left:0;width:var(--w);height:var(--h);max-width:none;top:calc(var(--ridge) - var(--h)*.485)}
+.word{position:absolute;left:0;right:0;top:var(--ridge);text-align:center;font:800 15.2vw/1 var(--disp);letter-spacing:-.045em;white-space:nowrap;transform:translateY(calc(-86% + var(--p,0px)))}
+.word b{display:block;font-weight:inherit;animation:rise 1.5s cubic-bezier(.16,.8,.24,1) both}
+@keyframes rise{from{transform:translateY(95%)}}
+.hero::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0e241b00,#0e241bd9 62%,#0e241b)}
+.hero .wrap{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:clamp(28px,5vh,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px 64px}
+.hero p{font:400 clamp(20px,2.3vw,32px)/1.32 var(--disp);letter-spacing:-.02em;max-width:25em;text-wrap:balance}
+.acts{display:flex;gap:12px;flex-wrap:wrap;flex:none}
+@media(max-width:940px){.hero .wrap{flex-direction:column;align-items:flex-start}}
+@media(max-aspect-ratio:1/1){.hero{--ridge:34%}.scene{left:calc(50vw - var(--w)*.352)}.word{transform:translateY(calc(-103% + var(--p,0px)))}}
+@media(max-width:600px){.acts,.acts .btn{width:100%}}
+</style>
+<section class="hero" id="home">
+  <img class="scene" src="images/hero-sky.webp" alt="" width="1600" height="1588">
+  <h1 class="word" id="word" aria-label="Садиба Затишок"><b>Затишок</b></h1>
+  <img class="scene" src="images/hero-front.webp" alt="Краєвид з вікна садиби: гора, газон, басейн під куполом" width="1600" height="1588">
+  <div class="wrap">
+    <p>Цілий котедж з басейном, сауною та купіллю біля підніжжя Сколівських Бескидів</p>
+    <div class="acts"><a class="btn" href="#pricing">Порахувати вартість</a><a class="btn ghost" href="tel:+380973721417">Зателефонувати</a></div>
+  </div>
+</section>
+
+<main>
+<!-- ===== ПРО НАС ===== -->
+<style>
+.about{display:grid;grid-template-columns:7fr 5fr;gap:48px clamp(32px,6vw,96px);align-items:end}
+.about .lead{margin-top:28px}
+.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:30% 50%;border-radius:6px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,6vw,72px);border-top:2px solid var(--ink)}
+.facts div{padding:18px 16px 0 0}
+.facts dt{font-size:16px;color:var(--soft)}.facts dd{font:500 clamp(30px,3.6vw,48px)/1.1 var(--disp);letter-spacing:-.03em}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px}
+@media(max-width:860px){.about{grid-template-columns:1fr}.about figure img{aspect-ratio:4/3}.facts{grid-template-columns:1fr 1fr;row-gap:12px}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Весь двір і весь будинок тільки для вас</h2>
+      <p class="lead">Садиба стоїть у селі Дубина, в долині річки Опір, поруч із Національним природним парком «Сколівські Бескиди». Котедж здаємо тільки повністю, тож сторонніх людей на території не буде.</p>
+      <p class="lead">Вдень тут басейн і газон, увечері мангал, гаряча купіль просто неба або вогонь у каміні.</p>
+      <dl class="facts">
+        <div><dt>гостей максимум</dt><dd>8</dd></div>
+        <div><dt>спальні</dt><dd>3</dd></div>
+        <div><dt>поверхи</dt><dd>2</dd></div>
+        <div><dt>до центру Сколе</dt><dd>5 км</dd></div>
+      </dl>
+    </div>
+    <figure><img src="images/IMG_3643.webp" alt="Доріжка до котеджу, квітучі дерева та шезлонги на газоні" loading="lazy" width="1600" height="1200"></figure>
+  </div>
+</section>
+
+<!-- ===== БУДИНОК: вікна — це кімнати ===== -->
+<style>
+.homeband{background:linear-gradient(#a9d2e6,var(--sky) 70%);position:relative;overflow:hidden;padding-bottom:0!important}
+.homeband .lead{color:#2c4a57;margin-top:18px}
+.live{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,4vw,64px);align-items:end;margin-top:48px;position:relative;z-index:1}
+.live::after{content:"";position:absolute;inset:auto -50vw 0;height:58px;background:#5f9a34;z-index:-1}
+.roof{height:clamp(70px,9vw,128px);background:repeating-linear-gradient(90deg,#0000 0 21px,#0002 21px 23px),var(--roof);clip-path:polygon(17% 0,83% 0,100% 100%,0 100%);position:relative}
+.chim{display:flex;gap:22%;padding-left:32%;height:34px}.chim i{width:16px;background:#3c2a2a;border-top:6px solid #221818}
+.wall{margin-inline:4%;padding:26px 3% 0;background:repeating-linear-gradient(90deg,#fbfbf8 0 14%,#8f9799 14% 25%);box-shadow:inset 0 12px 14px -10px #0007}
+.floor{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:22px}
+.floor+.floor{border-top:10px solid #4a2b2b;margin-inline:-4%;padding:22px 4% 34px}
+.floor button{text-align:left;display:block;background:#fff;border:5px solid #9a5a27;border-radius:3px;overflow:hidden;box-shadow:0 5px 10px #0003;transition:border-color .2s,transform .2s}
+.floor img{width:100%;aspect-ratio:1;object-fit:cover}
+.floor span{display:block;font-size:14px;line-height:1.25;font-weight:600;padding:7px 8px;min-height:50px}
+.floor button:hover{border-color:#c67a38}.floor [aria-pressed=true]{border-color:var(--pine);background:var(--pine);transform:scale(1.05)}
+.room{background:#fff;border-radius:6px;overflow:hidden;margin-bottom:92px}
+.room img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.room div{padding:22px 24px 26px}.room p{color:var(--soft);margin-top:8px;min-height:5em}
+@media(max-width:860px){.live{grid-template-columns:1fr}.room{order:-1;margin:0}.room p{min-height:6.4em}.floor{grid-template-columns:1fr 1fr}.floor img{aspect-ratio:3/2}.floor span{min-height:0;font-size:15px}}
+</style>
+<section class="band homeband" id="accommodation">
+  <div class="wrap">
+    <h2>Зазирніть у вікна</h2>
+    <p class="lead">Натисніть на вікно, щоб побачити кімнату.</p>
+    <div class="live">
+      <div>
+        <div class="chim" aria-hidden="true"><i></i><i></i></div>
+        <div class="roof" aria-hidden="true"></div>
+        <div class="wall">
+          <div class="floor" id="f2" role="group" aria-label="Другий поверх"></div>
+          <div class="floor" id="f1" role="group" aria-label="Перший поверх"></div>
         </div>
-    </header>
+      </div>
+      <div class="room" aria-live="polite"><img id="rImg" src="images/750_1677_2_11zon.webp" alt=""><div><h3 id="rName"></h3><p id="rText"></p></div></div>
+    </div>
+  </div>
+</section>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-tagline">Luxury Mountain Retreat</div>
-            <h1>САДИБА ЗАТИШОК — Ваш приватний відпочинок у серці Карпат</h1>
-            <p>Котедж з басейном, сауною та джакузі серед недоторканої гірської природи Сколівських Бескидів.</p>
-            <div class="btn-group">
-                <a href="tel:+380973721417" class="btn btn-primary">Забронювати</a>
-                <a href="#gallery" class="btn btn-secondary">Переглянути галерею</a>
-            </div>
-        </div>
-    </section>
+<!-- ===== ТЕРИТОРІЯ ===== -->
+<style>
+.terr{background:var(--forest);color:#fff}
+.stage{display:grid;grid-template-columns:8fr 5fr;gap:clamp(28px,4vw,64px);margin-top:clamp(32px,5vw,64px)}
+.pic{position:relative;border-radius:6px;overflow:hidden;min-height:560px;background:#0e241b}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.pic img.in{opacity:1}
+.places li{border-top:1px solid #ffffff3d}.places li:last-child{border-bottom:1px solid #ffffff3d}
+.places button{width:100%;text-align:left;padding:17px 0;font:500 clamp(18px,1.7vw,23px)/1.25 var(--disp);letter-spacing:-.02em;color:#c4d4ca}
+.places button:hover,.places [aria-expanded=true]{color:#fff}
+.places p{display:grid;grid-template-rows:0fr;color:#c4d4ca;transition:grid-template-rows .35s;visibility:hidden}
+.places p span{overflow:hidden}
+.places .sel p{grid-template-rows:1fr;visibility:visible}.places .sel p span{padding-bottom:20px}
+.places .sel button{color:var(--pine)}
+.also{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(20px,3vw,48px);margin-top:clamp(48px,6vw,80px)}
+.also b{display:block;font-weight:600;font-size:18px}.also li{color:#c4d4ca;font-size:16px}.also b{color:#fff}
+@media(max-width:860px){.stage{grid-template-columns:1fr}.pic{min-height:0;aspect-ratio:4/3}.also{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.also{grid-template-columns:1fr;gap:18px}}
+</style>
+<section class="band terr" id="territory">
+  <div class="wrap">
+    <h2>Усе для відпочинку за одним парканом</h2>
+    <div class="stage"><div class="pic" id="pic"></div><ul class="places" id="places"></ul></div>
+    <ul class="also">
+      <li><b>Вихід до річки</b>З території можна одразу спуститися до Опору.</li>
+      <li><b>Закрита територія</b>Паркан і цілодобове відеоспостереження.</li>
+      <li><b>Паркінг у дворі</b>Авто стоять на закритому подвір'ї.</li>
+      <li><b>Безкоштовний Wi-Fi</b>Працює по всій території.</li>
+    </ul>
+  </div>
+</section>
 
-    <section id="about">
-        <div class="section-header">
-            <span class="tag">Преміальний релакс</span>
-            <h2>Місце, де природа зустрічається з комфортом</h2>
-        </div>
-        <div class="about-grid">
-            <div class="about-col about-text-pad">
-                <p>Спа-садиба <strong>«Затишок»</strong> розташована у мальовничому селі Дубина біля міста Сколе, в долині річки Опір та поруч із Національним природним парком «Сколівські Бескиди».</p>
-                <p>Для гостей доступний повністю відокремлений двоповерховий котедж, спроєктований для комфортного розміщення компанії або родини до 8 осіб. Велика закрита територія гарантує абсолютну приватність.</p>
-                <p>Тут ви зможете насолодитися кришталевим гірським повітрям, відпочити від міської метушні, розслабитися в басейні під відкритим небом або провести атмосферний вечір біля каміна.</p>
-            </div>
-            <div class="about-col">
-                <div class="about-img-frame"></div>
-            </div>
-        </div>
-    </section>
+<!-- ===== ЦІНИ ===== -->
+<style>
+.price{background:var(--roof);color:#fff}
+.price .lead{color:#ecd3d3;margin-top:18px}
+.calc{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,80px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.rates li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-top:1px solid #ffffff40;font-size:18px;color:#ecd3d3}
+.rates b{font:400 clamp(22px,2.8vw,36px)/1.1 var(--disp);letter-spacing:-.03em;white-space:nowrap;color:#fff;flex:none}.rates b small{font:400 16px "Onest",sans-serif;letter-spacing:0}
+.rates .cur,.rates .cur b{color:var(--pine)}
+.rates .sub{border-top:2px solid #fff;margin-top:28px}.rates .sub b,.rates .sub~li b{font-size:clamp(20px,2vw,26px)}
+.rates em{display:block;font-style:normal;font-size:15px;color:#ecd3d3}
+.bill{background:#fff;color:var(--ink);border-radius:6px;padding:clamp(22px,2.6vw,36px)}
+.step{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step span small{display:block;color:var(--soft);font-size:14px}
+.step div{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);font-size:22px;line-height:1}
+.step button:hover:not(:disabled){background:var(--ink);color:#fff}.step button:disabled{opacity:.3;cursor:default}
+.step output{min-width:46px;text-align:center;font:500 20px var(--disp)}
+.sum{list-style:none;margin-top:18px;font-size:16px;color:var(--soft)}.sum li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.total{font:500 clamp(32px,3.6vw,46px)/1.1 var(--disp);letter-spacing:-.04em;margin:14px 0 20px;white-space:nowrap}
+.bill .btn{width:100%}.bill .btn+.btn{margin-top:10px}.bill .btn.ghost:hover{background:#16271e12}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+@media(max-width:600px){.rates b{text-align:right}.hero::after{top:36%;background:linear-gradient(#0e241b00,#0e241bcc 42%,#0e241b)}.rates b small{display:block;margin-top:4px}}
+</style>
+<section class="band price" id="pricing">
+  <div class="wrap">
+    <h2>Що довше гостюєте, то дешевша доба</h2>
+    <p class="lead">Ціна за весь котедж, а не за людину. Мінімальне замовлення — 2 доби.</p>
+    <div class="calc">
+      <ul class="rates" id="rates"></ul>
+      <div class="bill">
+        <h3>Порахуйте свій відпочинок</h3>
+        <div id="steps"></div>
+        <ul class="sum" id="sum"></ul>
+        <p class="total" id="total" aria-live="polite"></p>
+        <a class="btn" href="tel:+380973721417">Забронювати: 097 372-14-17</a>
+        <button class="btn ghost" id="copy" type="button">Скопіювати розрахунок</button>
+        <p class="note">Розрахунок орієнтовний. Вільні дати й остаточну суму підтвердимо телефоном.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section id="advantages" style="background-color: #161b18;">
-        <div class="section-header">
-            <span class="tag">Ексклюзивний сервіс</span>
-            <h2>Все для вашого бездоганного відпочинку</h2>
-        </div>
-        <div class="advantages-grid">
-            <div class="adv-card">
-                <div class="adv-icon">🏊‍♂️</div>
-                <h3>Басейн з підігрівом</h3>
-                <p>Плавальний відкритий басейн із постійною комфортною температурою води для релаксу в будь-який сезон.</p>
-            </div>
-            <div class="adv-card">
-                <div class="adv-icon">🔥</div>
-                <h3>Власна сауна</h3>
-                <p>Традиційна фінська сауна з комфортною кімнатою відпочинку прямо на першому поверсі котеджу.</p>
-            </div>
-            <div class="adv-card">
-                <div class="adv-icon">🛁</div>
-                <h3>Купіль з джакузі</h3>
-                <p>Гаряча спа-купіль з функцією гідромасажу під відкритим небом та контрастна діжка з водою.</p>
-            </div>
-            <div class="adv-card">
-                <div class="adv-icon">🌊</div>
-                <h3>Вихід до річки</h3>
-                <p>Прямий вихід з облаштованої території садиби до гірської річки Опір для прогулянок та купання.</p>
-            </div>
-            <div class="adv-card">
-                <div class="adv-icon">🌿</div>
-                <h3>Приватна територія</h3>
-                <p>Повністю закрита, урядкована територія під цілодобовим відеонаглядом для вашої безпеки.</p>
-            </div>
-            <div class="adv-card">
-                <div class="adv-icon">🥩</div>
-                <h3>Мангал та альтанка</h3>
-                <p>Простора крита альтанка зі стаціонарним мангалом. Перша в'язка преміальних дров включена.</p>
-            </div>
-            <div class="adv-card">
-                <div class="adv-icon">📶</div>
-                <h3>Безкоштовний Wi-Fi</h3>
-                <p>Швидкісний бездротовий internet по всій території котеджу для роботи та розваг.</p>
-            </div>
-            <div class="adv-card">
-                <div class="adv-icon">🚗</div>
-                <h3>Паркінг під охороною</h3>
-                <p>Зручний під'їзд та безпечні паркувальні місця для автомобілів на закритому подвір'ї.</p>
-            </div>
-            <div class="adv-card">
-                <div class="adv-icon">🏔️</div>
-                <h3>Карпатські краєвиди</h3>
-                <p>Панорамний вид на величні карпатські хребти та ліси заповідної зони Сколівських Бескидів.</p>
-            </div>
-        </div>
-    </section>
+<!-- ===== ГАЛЕРЕЯ ===== -->
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 32px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:500}
+.tabs button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,16vw,214px);grid-auto-flow:dense;gap:10px}
+.grid button{position:relative;overflow:hidden;border-radius:4px;background:var(--milk)}
+.grid img{width:100%;height:100%;object-fit:cover}
+.grid .tall{grid-row:span 2}.grid .big{grid-area:span 2/span 2}
+.grid span{position:absolute;inset:auto 0 0;padding:34px 14px 10px;text-align:left;color:#fff;font-size:15px;font-weight:500;line-height:1.3;background:linear-gradient(#0000,#000a);opacity:0;transition:opacity .2s}
+.grid button:hover span,.grid button:focus-visible span{opacity:1}
+.more{margin:28px auto 0;display:flex}.more[hidden]{display:none}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr;grid-auto-rows:32vw;gap:8px}}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#0b1712;color:#fff}
+dialog::backdrop{background:#0b1712}
+.box{height:100%;display:grid;grid-template-rows:64px 1fr auto}
+.box header{display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.box figure{display:flex;align-items:center;justify-content:center;min-height:0;padding:0 12px}
+.box img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.box footer{display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 18px 22px}
+.box footer p{width:min(56vw,340px);text-align:center;font-weight:500;line-height:1.3}
+.rnd{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #fff8;display:grid;place-items:center;flex:none}.rnd:hover{background:#fff;color:var(--ink)}
+.rnd svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="band" id="gallery">
+  <div class="wrap">
+    <h2>Подивіться, як тут насправді</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Фільтр фото"></div>
+    <div class="grid" id="grid"></div>
+    <button class="btn more" id="more" type="button"></button>
+  </div>
+</section>
+<dialog id="lb" aria-label="Перегляд фото"><div class="box">
+  <header><span id="lbN"></span><button class="rnd" id="lbX" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+  <figure><img id="lbI" src="data:," alt=""></figure>
+  <footer><button class="rnd" id="lbP" aria-label="Попереднє фото"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p id="lbT"></p><button class="rnd" id="lbF" aria-label="Наступне фото"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></footer>
+</div></dialog>
 
-    <section id="gallery">
-        <div class="section-header">
-            <span class="tag">Атмосфера в деталях</span>
-            <h2>Візуальна естетика садиби</h2>
-        </div>
-        <div class="gallery-tabs">
-            <button class="gallery-tab active" data-filter="all">Всі фото</button>
-            <button class="gallery-tab" data-filter="cottage">Котедж</button>
-            <button class="gallery-tab" data-filter="spa">Басейн & Спа</button>
-            <button class="gallery-tab" data-filter="territory">Територія</button>
-        </div>
-        <div class="gallery-masonry">
-            <!-- Котедж -->
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1654_1_11zon.webp" alt="Екстер'єр котеджу">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Екстер'єр котеджу</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1656_3_11zon.webp" alt="Вид на котедж">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Вид на садибу</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1659_4_11zon.webp" alt="Вітальня з каміном">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Затишна вітальня</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1662_5_11zon.webp" alt="Кухня-їдальня">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Кухня-їдальня</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1663_6_11zon.webp" alt="Спальня">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Затишна спальня</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1664_7_11zon.webp" alt="Спальна кімната">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Просторий номер</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1665_8_11zon.webp" alt="Санвузол">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Санвузол</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1666_1_11zon.webp" alt="Інтер'єр котеджу">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Деталі інтер'єру</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1668_10_11zon.webp" alt="Кімната відпочинку">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Зона відпочинку</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1669_11_11zon.webp" alt="Балкон">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Балкон котеджу</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1672-Edit_12_11zon.webp" alt="Вид з вікна">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Панорамні вікна</h4><p>Котедж</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="cottage">
-                <img src="./images/750_1673_13_11zon.webp" alt="Спальня котеджу">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Затишна кімната</h4><p>Котедж</p></div></div>
-            </div>
+<!-- ===== ЛОКАЦІЯ ===== -->
+<style>
+#location{background:var(--milk)}
+.loc{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px)}
+.loc .lead{margin:20px 0 28px}
+.near li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid var(--line)}
+.near b{font-weight:600}.near small{display:block;color:var(--soft);font-size:15px;line-height:1.4}.near i{font:500 17px/1.6 var(--disp);white-space:nowrap;flex:none}
+.map{position:relative;border-radius:6px;overflow:hidden;min-height:480px;background:url(images/750_1669_11_11zon.webp) center/cover;display:flex;align-items:flex-end}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .btn{position:relative;margin:18px}
+@media(max-width:860px){.loc{grid-template-columns:1fr}.map{min-height:380px}}
+</style>
+<section class="band" id="location">
+  <div class="wrap loc">
+    <div>
+      <h2>Село Дубина, біля Сколе</h2>
+      <p class="lead">Львівська область. До траси Київ–Львів–Чоп 1,6&nbsp;км, поруч тече гірська річка Опір.</p>
+      <ul class="near">
+        <li><span><b>Центр Сколе</b></span><i>5 км</i></li>
+        <li><span><b>Водоспад Кам'янка</b><small>Природна пам'ятка</small></span><i>~15 хв</i></li>
+        <li><span><b>Гірськолижний курорт Плав'є</b><small>А також Славське, Тисовець та Орявчик</small></span><i>30 км</i></li>
+        <li><span><b>Озеро Журавлине (Мертве)</b><small>Заповідне озеро посеред лісу</small></span></li>
+        <li><span><b>Фортеця Тустань</b><small>Давньоруський оборонний комплекс у скелях</small></span></li>
+      </ul>
+    </div>
+    <div class="map" id="map"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=49.0614,23.55953" target="_blank" rel="noopener">Прокласти маршрут</a></div>
+  </div>
+</section>
+</main>
 
-            <!-- Басейн & Спа -->
-            <div class="gallery-item" data-category="spa">
-                <img src="./images/750_1655_2_11zon.webp" alt="Басейн з підігрівом">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Басейн з підігрівом</h4><p>Басейн & Спа</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="spa">
-                <img src="./images/750_1680_4_11zon.webp" alt="Гаряча купіль">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Гаряча купіль</h4><p>Басейн & Спа</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="spa">
-                <img src="./images/750_1681_5_11zon.webp" alt="Фінська сауна">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Фінська сауна</h4><p>Басейн & Спа</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="spa">
-                <img src="./images/750_1690-Edit_1_11zon.webp" alt="Сауна та парна">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Парна кімната</h4><p>Басейн & Спа</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="spa">
-                <img src="./images/750_1691_2_11zon.webp" alt="Зона відпочинку сауни">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Релакс-зона сауни</h4><p>Басейн & Спа</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="spa">
-                <img src="./images/750_1692_3_11zon.webp" alt="Джакузі">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Спа-купіль</h4><p>Басейн & Спа</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="spa">
-                <img src="./images/750_1695_4_11zon.webp" alt="Вечірнє джакузі">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Вечірнє джакузі</h4><p>Басейн & Спа</p></div></div>
-            </div>
+<!-- ===== КОНТАКТИ ===== -->
+<style>
+.end{background:var(--forest);color:#fff;padding-bottom:40px}
+.tels{display:flex;flex-wrap:wrap;gap:8px 56px;margin:32px 0 clamp(48px,7vw,88px)}
+.tels a{font:500 clamp(25px,4.2vw,54px)/1.3 var(--disp);letter-spacing:-.04em;text-decoration:none;color:var(--pine);white-space:nowrap}.tels a:hover{color:#fff}
+.foot{display:flex;flex-wrap:wrap;gap:16px 40px;border-top:1px solid #ffffff3d;padding-top:24px;font-size:16px;color:#c4d4ca}
+.foot span:first-child{margin-right:auto}.foot a{padding:6px 0;text-underline-offset:4px}.foot a:hover{color:#fff}
+.call{display:none}
+@media(max-width:600px){.on~.call{position:fixed;z-index:15;inset:auto 12px 12px;display:flex;box-shadow:0 6px 24px #0005}.end{padding-bottom:96px}.open~.call{display:none}}
+</style>
+<footer class="band end" id="booking">
+  <div class="wrap">
+    <h2>Зателефонуйте, і ми підкажемо вільні дати</h2>
+    <div class="tels"><a href="tel:+380973721417">+38 097 372-14-17</a><a href="tel:+380973721406">+38 097 372-14-06</a></div>
+    <div class="foot"><span>© 2026 Садиба Затишок</span><span>Львівська обл., Стрийський р-н, с. Дубина</span><a href="https://www.instagram.com/sadyba_zatishok/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@spa_sadyba_zatyshok" target="_blank" rel="noopener">TikTok</a></div>
+  </div>
+</footer>
+<a class="btn call" href="tel:+380973721417">Зателефонувати</a>
 
-            <!-- Територія та природа -->
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/750_1677_2_11zon.webp" alt="Терраса">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Терраса</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/750_1678_3_11zon.webp" alt="Крита альтанка">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Крита альтанка</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/750_1682_6_11zon.webp" alt="Подвір’я садиби">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Подвір’я садиби</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/750_1684_7_11zon.webp" alt="Зона барбекю">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Мангальна зона</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/750_1686_8_11zon.webp" alt="Затишне подвір'я">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Затишне подвір'я</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/750_1687_9_11zon.webp" alt="Краєвид на гори">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Гірські краєвиди</h4><p>Природа</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/750_1688_10_11zon.webp" alt="Зелена територія">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Зелена територія</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/750_1696_5_11zon.webp" alt="Закрита територія">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Приватне подвір'я</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/750_1700_6_11zon.webp" alt="Вечірня територія">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Вечірнє подвір'я</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3643.webp" alt="Загальний план">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Загальний план садиби</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3645.webp" alt="Природа Сколе">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Карпатська природа</h4><p>Природа</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3647.webp" alt="Лаунж-зона">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Лаунж-зона</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3648.webp" alt="Альтанка та мангал">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Альтанка та мангал</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3649.webp" alt="Вечірній релакс">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Вечірній релакс</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3650.webp" alt="Панорама заповідника">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Панорама заповідника</h4><p>Природа</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3651.webp" alt="Вихід до річки">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Вихід до річки</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3653.webp" alt="Нічна підсвітка">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Нічна підсвітка</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3654.webp" alt="Вхід на територію">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Вхід на територію</h4><p>Територія</p></div></div>
-            </div>
-            <div class="gallery-item" data-category="territory">
-                <img src="./images/IMG_3657.webp" alt="Паркінг садиби">
-                <div class="gallery-overlay"><div class="gallery-info"><h4>Паркінг під охороною</h4><p>Територія</p></div></div>
-            </div>
-        </div>
-    </section>
+<script>
+{
+const $=i=>document.getElementById(i), I='images/', S='images/small/';
 
-    <section id="accommodation" style="background-color: #161b18;">
-        <div class="section-header">
-            <span class="tag">Планування та затишок</span>
-            <h2>Ваш приватний простір</h2>
-        </div>
-        <div class="accom-grid">
-            <div class="accom-col">
-                <div class="accom-img"></div>
-            </div>
-            <div class="accom-col accom-details">
-                <p class="accom-intro">Котедж здається повністю в оренду, що гарантує відсутність сторонніх людей на території. Ідеально підходить для компаній до 8 гостей.</p>
-                
-                <div class="floor-plan">
-                    <div class="floor-title">Перший поверх — Зона відпочинку & Спа</div>
-                    <ul class="floor-list">
-                        <li>Передпокій з місткою гардеробною шафою для верхнього одягу.</li>
-                        <li>Повноцінна кухня з дров'яним каміном, газовою плитою, мікрохвильовою піччю, великим холодильником та посудом.</li>
-                        <li>Великий обідній стіл для спільних сніданків та вечерь.</li>
-                        <li>Власна фінська сауна з окремою комфортною кімнатою відпочинку.</li>
-                    </ul>
-                </div>
+/* ---------- ЦІНИ: змінювати тут ---------- */
+const RATES=[ // від скількох діб діє ціна
+  {from:2,name:'2 доби',price:8000},
+  {from:3,name:'3–4 доби',price:7500,note:'Найпопулярніший вибір'},
+  {from:5,name:'5–7 діб',price:7000},
+  {from:8,name:'Понад 7 діб',price:6500}];
+const SAUNA=1000, TUB=1200;
 
-                <div class="floor-plan">
-                    <div class="floor-title">Другий поверх — Приватні спальні</div>
-                    <ul class="floor-list">
-                        <li>2 двомісні спальні (у кожній спальні: велике двоспальне ліжко, меблі для одягу).</li>
-                        <li>1 простора чотиримісна кімната (двоспальне ліжко + комфортний розкладний диван).</li>
-                        <li>Сучасний санвузол (душова кабіна, туалет, умивальник, сучасна пральна машина).</li>
-                    </ul>
-                </div>
+/* ---------- КІМНАТИ ---------- */
+const ROOMS=[
+ ['f2','750_1686_8_11zon.webp','Спальня','Двомісна спальня: велике двоспальне ліжко, місце для одягу, стіни з натурального дерева.'],
+ ['f2','750_1688_10_11zon.webp','Друга спальня','Ще одна двомісна спальня з великим двоспальним ліжком і широким вікном.'],
+ ['f2','750_1682_6_11zon.webp','Чотиримісна','Простора кімната на чотирьох: двоспальне ліжко, розкладний диван і велика шафа.'],
+ ['f2','750_1681_5_11zon.webp','Санвузол','Душ, туалет, умивальник і пральна машина.'],
+ ['f1','750_1678_3_11zon.webp','Передпокій','Вішак і містка шафа для верхнього одягу. Звідси сходи ведуть до спалень.'],
+ ['f1','750_1677_2_11zon.webp','Кухня з каміном','Дров\'яний камін, газова плита, мікрохвильовка, великий холодильник, посуд і обідній стіл.'],
+ ['f1','750_1695_4_11zon.webp','Фінська сауна','Сауна просто в будинку, з окремою кімнатою відпочинку. До 6 осіб, оплачується окремо.'],
+ ['f1','750_1696_5_11zon.webp','Душ при сауні','Душова поруч із парною, щоб освіжитися між заходами.']];
+const showRoom=n=>{const r=ROOMS[n];$('rImg').src=I+r[1];$('rImg').alt=r[2];$('rName').textContent=r[2];$('rText').textContent=r[3];
+  document.querySelectorAll('.floor button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n))};
+for(const f of ['f2','f1']) $(f).innerHTML=ROOMS.map((r,n)=>r[0]===f?`<button type="button" data-n="${n}"><img src="${S+r[1]}" alt="" loading="lazy"><span>${r[2]}</span></button>`:'').join('');
+document.querySelectorAll('.floor button').forEach(b=>b.onclick=()=>{showRoom(b.dataset.n);
+  const box=document.querySelector('.room'),y=box.getBoundingClientRect().top; // на телефоні повертаємо до великого фото
+  if(y<60||y>innerHeight*.7)box.scrollIntoView({block:'start'})});
+showRoom(5);
 
-                <div class="capacity-badge">Максимальна місткість: до 8 гостей</div>
-            </div>
-        </div>
-    </section>
+/* ---------- ТЕРИТОРІЯ ---------- */
+const PLACES=[
+ ['750_1655_2_11zon.webp','Басейн з підігрівом','Басейн у дворі з комфортною температурою води. Накритий прозорим куполом.'],
+ ['IMG_3649.webp','Купіль з джакузі','Гаряча купіль з гідромасажем просто неба, а поруч контрастна діжка з водою. Оплачується окремо.'],
+ ['750_1663_6_11zon.webp','Альтанка','Окремий дерев\'яний будиночок з піччю та довгим столом на всю компанію.'],
+ ['IMG_3653.webp','Мангал','Стаціонарний мангал під навісом. Перша в\'язка дров входить у вартість.'],
+ ['IMG_3654.webp','Шезлонги на газоні','Місце, щоб полежати на сонці й подивитися на гори.'],
+ ['IMG_3650.webp','Тераса','Великий стіл і ковані лавки під навісом, поруч з купіллю та альтанкою.']];
+$('pic').innerHTML=PLACES.map((p,n)=>`<img src="${(n?S:I)+p[0]}" data-full="${I+p[0]}" alt="${p[1]}" loading="lazy">`).join('');
+$('places').innerHTML=PLACES.map(p=>`<li><button type="button">${p[1]}</button><p><span>${p[2]}</span></p></li>`).join('');
+const pics=[...$('pic').children],lis=[...$('places').children];
+const showPlace=n=>{pics[n].src=pics[n].dataset.full;pics.forEach((x,i)=>x.classList.toggle('in',i===n));lis.forEach((x,i)=>{x.classList.toggle('sel',i===n);x.firstChild.setAttribute('aria-expanded',i===n)})};
+lis.forEach((x,n)=>x.firstChild.onclick=()=>showPlace(n));showPlace(0);
 
-    <section id="pricing">
-        <div class="section-header">
-            <span class="tag">Вартість оренди</span>
-            <h2>Прозорі ціни без прихованих комісій</h2>
-        </div>
-        
-        <div class="pricing-table-container">
-            <div class="price-card">
-                <div class="price-duration">2 доби</div>
-                <div class="price-amount">8 000 <span>грн / доба</span></div>
-                <div class="price-note">*Мінімальне замовлення — 2 доби</div>
-            </div>
-            <div class="price-card featured">
-                <div class="price-duration">3–5 діб</div>
-                <div class="price-amount">7 500 <span>грн / доба</span></div>
-                <div class="price-note price-note-highlight">Найпопулярніший вибір для вікенду</div>
-            </div>
-            <div class="price-card">
-                <div class="price-duration">5–7 діб</div>
-                <div class="price-amount">7 000 <span>грн / доба</span></div>
-                <div class="price-note">Чудово для тривалого перезавантаження</div>
-            </div>
-            <div class="price-card">
-                <div class="price-duration">Понад 7 діб</div>
-                <div class="price-amount">6 500 <span>грн / доба</span></div>
-                <div class="price-note">Спеціальний ексклюзивний тариф</div>
-            </div>
-        </div>
+/* ---------- КАЛЬКУЛЯТОР ---------- */
+const st={n:3,s:0,t:0};
+const money=v=>String(v).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0грн';
+const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+const days=n=>n+' '+pl(n,'доба','доби','діб'),hrs=n=>n+' '+pl(n,'година','години','годин');
+$('rates').innerHTML=RATES.map(r=>`<li><span>${r.name}${r.note?`<em>${r.note}</em>`:''}</span><b>${money(r.price)} <small>за добу</small></b></li>`).join('')
+ +`<li class="sub"><span>Фінська сауна<em>До 6 осіб, від 2 годин</em></span><b>${money(SAUNA)} <small>за годину</small></b></li><li><span>Купіль з джакузі<em>Разом з контрастною діжкою, від 2 годин</em></span><b>${money(TUB)} <small>за годину</small></b></li>`;
+$('steps').innerHTML=[['n','Доби','від 2 діб'],['s','Сауна, годин','від 2 годин'],['t','Купіль, годин','від 2 годин']].map(([k,a,b])=>`<div class="step"><span>${a}<small>${b}</small></span><div><button type="button" data-k="${k}" data-d="-1" aria-label="${a}: менше">−</button><output id="o${k}"></output><button type="button" data-k="${k}" data-d="1" aria-label="${a}: більше">+</button></div></div>`).join('');
+let text='';
+const calc=()=>{
+  const i=RATES.findLastIndex?RATES.findLastIndex(r=>st.n>=r.from):RATES.filter(r=>st.n>=r.from).length-1,r=RATES[i];
+  const rows=[[`Котедж, ${days(st.n)} × ${money(r.price)}`,st.n*r.price]];
+  if(st.s)rows.push([`Сауна, ${hrs(st.s)}`,st.s*SAUNA]);
+  if(st.t)rows.push([`Купіль, ${hrs(st.t)}`,st.t*TUB]);
+  const sum=rows.reduce((a,x)=>a+x[1],0);
+  for(const k in st)$('o'+k).textContent=st[k];
+  $('sum').innerHTML=rows.map(x=>`<li><span>${x[0]}</span><span>${money(x[1])}</span></li>`).join('');
+  $('total').textContent=money(sum);
+  [...$('rates').children].forEach((x,n)=>x.classList.toggle('cur',n===i));
+  document.querySelectorAll('.step button').forEach(b=>{const k=b.dataset.k;b.disabled=b.dataset.d<0?st[k]<=(k==='n'?2:0):st[k]>=(k==='n'?30:24)});
+  text=['Садиба Затишок, розрахунок:',...rows.map(x=>x[0]+' = '+money(x[1])),'Разом: '+money(sum)].join('\n');
+};
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,d=+b.dataset.d;let v=st[k]+d;
+  if(k!=='n'&&v===1)v=d>0?2:0; // сауна й купіль: або 0, або від 2 годин
+  st[k]=v;calc()});
+calc();
+$('copy').onclick=async e=>{const b=e.currentTarget;let ok=true;try{await navigator.clipboard.writeText(text)}catch{ok=false}
+  b.textContent=ok?'Скопійовано':'Не вдалося скопіювати';setTimeout(()=>b.textContent='Скопіювати розрахунок',2000)};
 
-        <div class="extra-services">
-            <div class="extra-title">Додаткові SPA-послуги на території</div>
-            <div class="extra-grid">
-                <div class="extra-item">
-                    <h4>Фінська сауна</h4>
-                    <div class="price">1 000 <span>грн / година</span></div>
-                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">До 6 осіб, мінімальне замовлення від 2 годин</p>
-                </div>
-                <div class="extra-item">
-                    <h4>Купіль з джакузі</h4>
-                    <div class="price">1 200 <span>грн / година</span></div>
-                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Контрастна діжка включена, мінімум 2 години</p>
-                </div>
-            </div>
-        </div>
-    </section>
+/* ---------- ГАЛЕРЕЯ: файл, розділ, підпис ---------- */
+const PH=[
+ ['750_1700_6_11zon','yard','Подвір\'я і котедж','big'],['750_1655_2_11zon','spa','Басейн під куполом'],['750_1665_8_11zon','spa','Купіль і контрастна діжка','tall'],['750_1677_2_11zon','house','Кухня з каміном'],
+ ['750_1663_6_11zon','alt','Альтанка всередині'],['750_1686_8_11zon','house','Двомісна спальня'],['750_1695_4_11zon','spa','Фінська сауна','big'],['750_1668_10_11zon','yard','Тераса біля альтанки'],['750_1680_4_11zon','house','Сходи на другий поверх','tall'],
+ ['IMG_3654','yard','Шезлонги на газоні'],['750_1664_7_11zon','alt','Альтанка і гойдалка'],['750_1690-Edit_1_11zon','yard','Вид з вікна другого поверху'],
+ ['IMG_3649','spa','Купіль з джакузі під навісом'],['750_1666_1_11zon','spa','Купіль з краєвидом на гори'],['750_1691_2_11zon','spa','Полиці в сауні'],['750_1692_3_11zon','spa','Сауна, вихід до душу'],['750_1696_5_11zon','spa','Душ при сауні','tall'],
+ ['750_1659_4_11zon','alt','Піч в альтанці'],['750_1662_5_11zon','alt','Стіл на всю компанію'],['IMG_3653','alt','Мангал під навісом'],['IMG_3651','alt','Гойдалка і мангальна зона'],
+ ['750_1688_10_11zon','house','Друга двомісна спальня'],['750_1687_9_11zon','house','Спальня з шафою'],['750_1682_6_11zon','house','Чотиримісна кімната'],['750_1684_7_11zon','house','Диван у чотиримісній кімнаті'],['750_1681_5_11zon','house','Санвузол','tall'],['750_1678_3_11zon','house','Передпокій'],['750_1673_13_11zon','house','Кухня'],
+ ['750_1654_1_11zon','yard','Котедж і альтанка'],['750_1656_3_11zon','yard','Садиба навесні'],['750_1669_11_11zon','yard','Газон і басейн'],['750_1672-Edit_12_11zon','yard','Доріжка до воріт'],['IMG_3643','yard','Дорога до будинку'],['IMG_3645','yard','Фасад котеджу'],['IMG_3647','yard','Купіль і тераса'],['IMG_3648','yard','Тераса з кованими лавками'],['IMG_3650','yard','Стіл під навісом'],['IMG_3657','yard','Клумба перед котеджем']];
+const CATS=[['all','Усі фото'],['house','Будинок'],['spa','Басейн і сауна'],['alt','Альтанка й мангал'],['yard','Подвір\'я']];
+let cat='all',full=false,list=PH,cur=0;const FIRST=12;
+$('tabs').innerHTML=CATS.map(c=>`<button type="button" data-c="${c[0]}">${c[1]}</button>`).join('');
+const draw=()=>{
+  list=PH.filter(p=>cat==='all'||p[1]===cat);
+  const vis=cat==='all'&&!full?list.slice(0,FIRST):list;
+  $('grid').innerHTML=vis.map((p,n)=>`<button type="button" data-n="${n}" class="${p[3]||''}" aria-label="Відкрити фото: ${p[2]}"><img src="${S+p[0]}.webp" alt="${p[2]}" loading="lazy"><span>${p[2]}</span></button>`).join('');
+  $('more').hidden=vis.length===list.length;$('more').textContent=`Показати всі ${list.length} фото`;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;full=false;draw()}};
+$('more').onclick=()=>{full=true;draw();$('grid').children[FIRST].focus({preventScroll:true})};
+draw();
+const lb=$('lb'),go=n=>{cur=(n+list.length)%list.length;const p=list[cur];$('lbI').src=I+p[0]+'.webp';$('lbI').alt=p[2];$('lbT').textContent=p[2];$('lbN').textContent=`${cur+1} з ${list.length}`};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.n);lb.showModal();document.documentElement.style.overflow='hidden'}};
+lb.onclose=()=>document.documentElement.style.overflow='';
+$('lbX').onclick=()=>lb.close();$('lbP').onclick=()=>go(cur-1);$('lbF').onclick=()=>go(cur+1);
+lb.onkeydown=e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)};
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
 
-    <section id="location" style="background-color: #161b18;">
-        <div class="section-header">
-            <span class="tag">Навколо вас</span>
-            <h2>Ідеальне розташування для відпочинку</h2>
-        </div>
-        <div class="location-grid">
-            <div class="location-col location-info">
-                <h3>Львівська область, с. Дубина</h3>
-                <p>Садиба знаходиться всього в 5 км від центру міста Сколе та в 1,6 км від автотраси Київ–Львів–Чоп. Поруч протікає гірська річка Опір, а навколо височіють схили заповідника.</p>
-                
-                <h3 style="font-size: 16px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; color: var(--accent-gold);">Локації поруч:</h3>
-                <ul class="poi-list">
-                    <li>Водоспад Кам'янка <span>~ 15 хв на автомобілі — унікальна природна пам'ятка.</span></li>
-                    <li>Озеро Журавлине (Мертве) <span>Мальовниче заповідне гірське озеро посеред лісу.</span></li>
-                    <li>Наскельна фортеця Тустань <span>Древньоруський оборонний комплекс у скелях.</span></li>
-                    <li>Гірськолижні курорти <span>Плав'є (30 км), Славське, Тисовець та Орявчик для зимового активу.</span></li>
-                </ul>
-            </div>
-            <div class="location-col">
-                <div class="map-box">
-                    <iframe src="https://maps.google.com/maps?q=49.0614,23.55953&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
+/* ---------- МЕНЮ І ПРОКРУТКА ---------- */
+const top_=$('top'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const menu=o=>{top_.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o);$('burger').setAttribute('aria-label',o?'Закрити меню':'Відкрити меню');document.body.style.overflow=o?'hidden':''};
+$('burger').onclick=()=>menu(!top_.classList.contains('open'));
+$('menu').onclick=e=>{if(e.target.closest('a'))menu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+matchMedia('(min-width:941px)').addEventListener('change',()=>menu(false));
+const onScroll=()=>{const y=scrollY;top_.classList.toggle('on',y>innerHeight*.75);if(!calm&&y<innerHeight)$('word').style.setProperty('--p',y*.22+'px')};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const links=[...document.querySelectorAll('#menu a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(l=>l.hash==='#'+e.target.id);if(a)a.classList.toggle('now',e.isIntersecting)}),{rootMargin:'-45% 0px -54%'});
+links.forEach(l=>io.observe(document.querySelector(l.hash)));
 
-    <section id="reviews">
-        <div class="section-header">
-            <span class="tag">Відгуки гостей</span>
-            <h2>Що кажуть про відпочинок у нас</h2>
-        </div>
-        <div class="reviews-container">
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <p class="review-text">«Неймовірне місце! Величезний плюс — басейн із підігрівом, плавали навіть коли ввечері ставало прохолодно. У котеджі дуже чисто, камін створює неймовірний затишок. Обов'язково повернемося ще!»</p>
-                <div class="review-author">Олександр К.</div>
-                <div class="review-author-meta">Сімейний відпочинок • Май 2026</div>
-            </div>
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <p class="review-text">«Орендували котедж повністю для компанії друзів. Джакузі під відкритим гірським небом — це щось нереальне! Територія закрита, ніхто не заважає, краєвиди просто чарівні. Сервіс на найвищому рівні.»</p>
-                <div class="review-author">Мар'яна В.</div>
-                <div class="review-author-meta">Компанія друзів • Квітень 2026</div>
-            </div>
-        </div>
-    </section>
-
-    <section id="booking" class="cta-banner">
-        <h2>Забронюйте свій ідеальний преміальний відпочинок у Карпатах вже сьогодні</h2>
-        <a href="tel:+380973721417" class="btn btn-primary" style="padding: 18px 45px; font-size: 14px;">Забронювати зараз</a>
-    </section>
-
-    <section class="contacts-section">
-        <div class="contacts-grid">
-            <div class="contact-method">
-                <h4>Телефони для зв'язку</h4>
-                <p><a href="tel:+380973721417">+38 (097) 372-14-17</a></p>
-                <p style="margin-top: 5px;"><a href="tel:+380973721406">+38 (097) 372-14-06</a></p>
-            </div>
-            <div class="contact-method">
-                <h4>Локація</h4>
-                <p style="font-size: 16px;">Україна, Львівська область,<br>с. Дубина, Сколівський р-н</p>
-            </div>
-            <div class="contact-method">
-                <h4>Соціальні мережі</h4>
-                <div class="social-links" style="margin-top: 10px;">
-                    <a href="https://www.instagram.com/sadyba_zatishok/" target="_blank">Instagram</a>
-                    <a href="https://www.tiktok.com/@spa_sadyba_zatyshok" target="_blank">TikTok</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>© 2026 ЗАТИШОК. Розкішний гірський курорт в Карпатах. Всі права захищені.</p>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Hamburger Mobile Toggle Logic
-            const menuToggle = document.getElementById('menuToggle');
-            const navMenuItems = document.getElementById('navMenuItems');
-            const navLinks = document.querySelectorAll('.nav-menu-items a');
-
-            menuToggle.addEventListener('click', () => {
-                menuToggle.classList.toggle('active');
-                navMenuItems.classList.toggle('active');
-            });
-
-            // Close Mobile Menu Drawer upon selecting any anchor link
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    menuToggle.classList.remove('active');
-                    navMenuItems.classList.remove('active');
-                });
-            });
-
-            // Gallery Tabs Logic
-            const tabs = document.querySelectorAll('.gallery-tab');
-            const items = document.querySelectorAll('.gallery-item');
-
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    tabs.forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-
-                    const filterValue = tab.getAttribute('data-filter');
-
-                    items.forEach(item => {
-                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                            item.classList.remove('hidden');
-                        } else {
-                            item.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-        });
-    </script>
+/* ---------- КАРТА ---------- у попередньому перегляді на claude.ai Google-карта заблокована, там лишається фото */
+if(!/claude/.test(location.hostname)){const f=document.createElement('iframe');f.title='Садиба Затишок на карті';f.loading='lazy';f.src='https://maps.google.com/maps?q=49.0614,23.55953&z=13&output=embed';$('map').prepend(f)}
+}
+</script>
 </body>
 </html>
